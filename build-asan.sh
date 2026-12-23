@@ -7,6 +7,7 @@ py_ver="3.15t-dev"
 DOCKER_BUILDKIT=1 docker build \
     --progress=plain \
     --build-arg 'config_opts=--with-address-sanitizer' \
+    --build-arg 'python_cppflags=-DMI_TRACK_ASAN=1' \
     --build-arg "python_version=$py_ver" \
     --tag "cpython-asan:$py_ver" \
     -f Dockerfile.cpython .

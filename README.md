@@ -58,6 +58,15 @@ Above free-threaded build with numpy compiled with ASAN as well:
 
     ghcr.io/nascheme/numpy-asan:3.14t
 
+These images are built with `-DMI_TRACK_ASAN=1` so that ASAN also tracks memory
+allocated by mimalloc, which free-threaded Python uses for its objects.
+Without it, ASAN only sees memory from the regular `malloc()`.
+
+Some reports may be false positives.  Free-threaded Python has lock-free reads
+that can briefly look at the reference count of a freed object, by design.  A
+`use-after-poison` report with `_Py_TryIncRefShared` at the top of the stack is
+likely one of these.
+
 
 Image tags
 ----------

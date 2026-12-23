@@ -52,6 +52,8 @@ WORKDIR $WORK
 
 ARG python_version=3.14t
 ARG config_opts="--with-thread-sanitizer"
+# Extra preprocessor flags for the CPython build
+ARG python_cppflags=""
 
 ENV PYENV_ROOT="$WORK/.pyenv"
 ENV PYENV_BIN="$PYENV_ROOT/bin"
@@ -70,7 +72,8 @@ RUN git clone --single-branch --depth=1 --no-tags https://github.com/pyenv/pyenv
 RUN \
     --mount=type=cache,target=${PYENV_CACHE},id=${TARGETPLATFORM}/${PYENV_CACHE} \
     --mount=type=cache,target=${PYENV_SOURCES},id=${TARGETPLATFORM}/${PYENV_SOURCES} \
-    CONFIGURE_OPTS="${config_opts}" pyenv install --verbose --keep ${python_version} && \
+    CONFIGURE_OPTS="${config_opts}" PYTHON_CPPFLAGS="${python_cppflags}" \
+        pyenv install --verbose --keep ${python_version} && \
     mkdir $WORK/tsan_suppressions && \
     cp ${PYENV_SOURCES}/*/Python-*/Tools/tsan/suppressions_free_threading.txt $WORK/tsan_suppressions/cpython.txt && \
     rm /tmp/python-build*.log
