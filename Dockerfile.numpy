@@ -26,21 +26,13 @@ ARG PIP_ROOT_USER_ACTION=ignore
 ARG TSAN_OPTIONS="report_bugs=0 exitcode=0"
 ARG ASAN_OPTIONS="detect_leaks=0 exitcode=0"
 
-# Install Python requirements
+ADD install-numpy.sh /
 RUN --mount=type=cache,target=/root/.cache \
-    pip install -r requirements/build_requirements.txt && \
-    pip install -r requirements/ci_requirements.txt && \
-    pip install -r requirements/test_requirements.txt
-
-# Build/install numpy
-RUN python -m pip install . --no-build-isolation -C"setup-args=${setup_args}"
-
-# Save a copy of the TSAN suppression list
-RUN cp tools/ci/tsan_suppressions.txt ../tsan_suppressions/numpy.txt
+    sh /install-numpy.sh "${setup_args}"
 
 # clean unwanted files from image
 ADD clean-image.sh /
-RUN sh /clean-image.sh && rm /clean-image.sh && rm -rf $WORK/numpy
+RUN sh /clean-image.sh && rm -rf $WORK/numpy
 
 ##############################################################################
 # Final image
