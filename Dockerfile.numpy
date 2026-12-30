@@ -1,6 +1,6 @@
 ARG base_image=cpython-tsan
 # Default is a known-good tag for local builds. CI overrides this.
-ARG numpy_version=v2.4.2
+ARG numpy_version=v2.5.5
 
 ##############################################################################
 # Temporary build image
