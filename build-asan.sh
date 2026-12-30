@@ -2,7 +2,7 @@
 
 set -eu
 
-py_ver="3.15t-dev"
+py_ver="3.16t-dev"
 
 DOCKER_BUILDKIT=1 docker build \
     --progress=plain \

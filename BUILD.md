@@ -48,7 +48,7 @@ When `numpy_version` or `scipy_version` is left empty (or omitted), the
 workflow resolves the latest stable release from GitHub automatically using
 `.github/scripts/get_latest_github_release.py`.
 
-The `3.15t-dev` images are built on a cron schedule (twice weekly) and always
+The `3.16t-dev` images are built on a cron schedule (twice weekly) and always
 pull the latest development code from main branches.
 
 ### Coordinator workflow
@@ -56,8 +56,8 @@ pull the latest development code from main branches.
 `python_version_check.yml` runs weekly (Monday 06:00 UTC) and can also be
 triggered manually.  It:
 
-1. Queries python.org for the latest stable release of each tracked Python
-   minor version (3.13, 3.14, 3.15).
+1. Queries python.org for the latest release of each tracked Python minor
+   version (3.14, 3.15 and pre-releases of 3.16).
 2. Resolves the latest numpy and scipy release tags from GitHub.
 3. Checks GHCR for existing free-threaded images (e.g. `3.14.3t`) and
    GIL-enabled cpython images (e.g. `3.14.3`).

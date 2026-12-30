@@ -68,14 +68,16 @@ RUN git clone --single-branch --depth=1 --no-tags https://github.com/pyenv/pyenv
 
 # Build cpython, with sanitizer options.
 # free-threaded Python is much more likely to trigger races
-# Save a copy of the TSAN suppression list
+# Save a copy of the TSAN suppression list.  The sources cache mount can hold
+# trees from earlier builds of other versions, so only look in the one just built.
 RUN \
     --mount=type=cache,target=${PYENV_CACHE},id=${TARGETPLATFORM}/${PYENV_CACHE} \
     --mount=type=cache,target=${PYENV_SOURCES},id=${TARGETPLATFORM}/${PYENV_SOURCES} \
     CONFIGURE_OPTS="${config_opts}" PYTHON_CPPFLAGS="${python_cppflags}" \
         pyenv install --verbose --keep ${python_version} && \
     mkdir $WORK/tsan_suppressions && \
-    cp ${PYENV_SOURCES}/*/Python-*/Tools/tsan/suppressions_free_threading.txt $WORK/tsan_suppressions/cpython.txt && \
+    py_resolved=$(basename "$(pyenv prefix ${python_version})") && \
+    cp ${PYENV_SOURCES}/${py_resolved}/Python-*/Tools/tsan/suppressions_free_threading.txt $WORK/tsan_suppressions/cpython.txt && \
     rm /tmp/python-build*.log
 
 RUN pyenv global $python_version

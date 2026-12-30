@@ -6,6 +6,7 @@ See BUILD.md for developer documentation.
 
 ### 2026-12-30
 
+- Add 3.15 stable images. The development images are now `3.16t-dev`.
 - Upgrade default numpy version to 2.5.5 and scipy version to 1.18.1.
 
 ### 2026-12-23
@@ -31,20 +32,23 @@ Free-threaded Python builds with TSAN enabled:
 
 ```
 ghcr.io/nascheme/cpython-tsan:3.14t
-ghcr.io/nascheme/cpython-tsan:3.15t-dev
+ghcr.io/nascheme/cpython-tsan:3.15t
+ghcr.io/nascheme/cpython-tsan:3.16t-dev
 ```
 
 GIL-enabled Python builds with TSAN enabled:
 
 ```
 ghcr.io/nascheme/cpython-tsan:3.14
+ghcr.io/nascheme/cpython-tsan:3.15
 ```
 
 Above free-threaded builds with numpy compiled with TSAN as well:
 
 ```
 ghcr.io/nascheme/numpy-tsan:3.14t
-ghcr.io/nascheme/numpy-tsan:3.15t-dev
+ghcr.io/nascheme/numpy-tsan:3.15t
+ghcr.io/nascheme/numpy-tsan:3.16t-dev
 ```
 
 Builds with [AddressSanitizer](https://github.com/google/sanitizers/wiki/addresssanitizer)enabled. This is useful to find memory leaks in C and C++ code.
@@ -53,18 +57,21 @@ Free-threaded Python builds with ASAN enabled:
 
 ```
 ghcr.io/nascheme/cpython-asan:3.14t
+ghcr.io/nascheme/cpython-asan:3.15t
 ```
 
 GIL-enabled Python builds with ASAN enabled:
 
 ```
 ghcr.io/nascheme/cpython-asan:3.14
+ghcr.io/nascheme/cpython-asan:3.15
 ```
 
 Above free-threaded build with numpy compiled with ASAN as well:
 
 ```
 ghcr.io/nascheme/numpy-asan:3.14t
+ghcr.io/nascheme/numpy-asan:3.15t
 ```
 
 These images are built with `-DMI_TRACK_ASAN=1` so that ASAN also tracks memory allocated by mimalloc, which free-threaded Python uses for its objects. Without it, ASAN only sees memory from the regular `malloc()`.
@@ -76,7 +83,7 @@ Some reports may be false positives. Free-threaded Python has lock-free reads th
 
 Each image is tagged with the full Python version and a short minor-version alias. Free-threaded builds use "t" suffixed tags (e.g. `3.14.3t` / `3.14t`). GIL-enabled builds use plain version tags (e.g. `3.14.3` / `3.14`). The minor-version tag always points to the latest patch release.
 
-The `3.15t-dev` images are re-built twice a week from CPython's development branch. The `3.14t` images are rebuilt automatically when a new stable Python release is detected (checked weekly).
+The `3.16t-dev` images are re-built twice a week from CPython's development branch. The `3.14t` and `3.15t` images are rebuilt automatically when a new stable Python release is detected (checked weekly).
 
 Numpy and scipy are built from the latest stable GitHub release (e.g. numpy v2.2.3, scipy v1.15.2). The library version is resolved automatically at build time unless overridden.
 
